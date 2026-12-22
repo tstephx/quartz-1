@@ -5,8 +5,11 @@ import * as ExternalPlugin from "./.quartz/plugins"
 ExternalPlugin.Explorer({
   mapFn: (node) => {
     if (node.isFolder && /^_?index$/i.test(node.displayName ?? "")) {
+      // the index entry's own file path keeps the folder's real case; fileSegmentHint can come from a generated lowercase entry
       node.displayName =
-        (node as { fileSegmentHint?: string | null }).fileSegmentHint ?? node.slugSegment
+        (node as { data?: { filePath?: string } | null }).data?.filePath?.split("/").at(-2) ??
+        (node as { fileSegmentHint?: string | null }).fileSegmentHint ??
+        node.slugSegment
     }
     return node
   },

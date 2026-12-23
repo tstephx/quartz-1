@@ -1,0 +1,4 @@
+# node_modules/ is gitignored and the global copy-ignored hook excludes it, so a fresh
+# worktree starts without dependencies; `npm ci` installs exactly what package-lock.json pins.
+[[pre-start]]
+deps = "npm ci"
